@@ -7,6 +7,9 @@ export type FontChoice = {
 
 export const FONT_CHOICES: FontChoice[] = [
   { id: 'system', label: 'Системный' },
+  { id: 'medeo-sans', label: 'Medeo Sans', iosFontFamily: 'Medeo Sans' },
+  { id: 'medeo-mono', label: 'Medeo Mono', iosFontFamily: 'Medeo Mono' },
+  { id: 'medeo-pixel', label: 'Medeo Pixel', iosFontFamily: 'Medeo Pixel' },
   { id: 'georgia', label: 'Georgia', iosFontFamily: 'Georgia' },
   { id: 'helvetica', label: 'Helvetica Neue', iosFontFamily: 'Helvetica Neue' },
   { id: 'menlo', label: 'Menlo', iosFontFamily: 'Menlo' },

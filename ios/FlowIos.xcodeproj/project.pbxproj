@@ -11,6 +11,19 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		718C534B9057070829B04E1F /* MedeoMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 266E489419C554CDF91C9572 /* MedeoMono-Regular.ttf */; };
+		E9E6D49D8E6E59811213B2C4 /* MedeoMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 51902B205FFD64627AD36667 /* MedeoMono-SemiBold.ttf */; };
+		7101D170AB0E9C0E815B807C /* MedeoPixel-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CCAF0FEF9A58562B388820D4 /* MedeoPixel-Regular.ttf */; };
+		3A8E0C795ED81C69B9D63B23 /* MedeoSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8082AD19CA77DFEF1742C02B /* MedeoSans-Bold.ttf */; };
+		83CCE937D1FAD71F0C86F48F /* MedeoSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 697100C607BEC021E37DAB03 /* MedeoSans-Medium.ttf */; };
+		3D739AE16C1DF6BD38608F0F /* MedeoSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 593CF09A2D2001F5234F44BD /* MedeoSans-Regular.ttf */; };
+		6918F20C9424716D13D32725 /* MedeoSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B9F01B707359D937F40AB065 /* MedeoSans-SemiBold.ttf */; };
+		1174D2433F640655076B1723 /* SolarIconsBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8F85914D239B54728965F075 /* SolarIconsBold.ttf */; };
+		46CC882AB44048E43638B814 /* SolarIconsBoldDuotone.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0BC2E20B69C2CB053EFD5182 /* SolarIconsBoldDuotone.ttf */; };
+		EF67951D836AA67C4FBA096F /* SolarIconsBroken.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C68317E46908A9FD779B45AC /* SolarIconsBroken.ttf */; };
+		C0913094D51E708956927E99 /* SolarIconsLineDuotone.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8199E7F855967073AE74F5F8 /* SolarIconsLineDuotone.ttf */; };
+		0FB9804F7BBADFBD7459C933 /* SolarIconsLinear.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E475188780CBC542772DE2EB /* SolarIconsLinear.ttf */; };
+		6E95E66935C094729752B774 /* SolarIconsOutline.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 626BBA792584BB87B74FD10A /* SolarIconsOutline.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +37,19 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = FlowIos/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FlowIos/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		266E489419C554CDF91C9572 /* MedeoMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoMono-Regular.ttf"; path = "../assets/fonts/MedeoMono-Regular.ttf"; sourceTree = "<group>"; };
+		51902B205FFD64627AD36667 /* MedeoMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoMono-SemiBold.ttf"; path = "../assets/fonts/MedeoMono-SemiBold.ttf"; sourceTree = "<group>"; };
+		CCAF0FEF9A58562B388820D4 /* MedeoPixel-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoPixel-Regular.ttf"; path = "../assets/fonts/MedeoPixel-Regular.ttf"; sourceTree = "<group>"; };
+		8082AD19CA77DFEF1742C02B /* MedeoSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoSans-Bold.ttf"; path = "../assets/fonts/MedeoSans-Bold.ttf"; sourceTree = "<group>"; };
+		697100C607BEC021E37DAB03 /* MedeoSans-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoSans-Medium.ttf"; path = "../assets/fonts/MedeoSans-Medium.ttf"; sourceTree = "<group>"; };
+		593CF09A2D2001F5234F44BD /* MedeoSans-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoSans-Regular.ttf"; path = "../assets/fonts/MedeoSans-Regular.ttf"; sourceTree = "<group>"; };
+		B9F01B707359D937F40AB065 /* MedeoSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "MedeoSans-SemiBold.ttf"; path = "../assets/fonts/MedeoSans-SemiBold.ttf"; sourceTree = "<group>"; };
+		8F85914D239B54728965F075 /* SolarIconsBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsBold.ttf"; path = "../assets/fonts/SolarIconsBold.ttf"; sourceTree = "<group>"; };
+		0BC2E20B69C2CB053EFD5182 /* SolarIconsBoldDuotone.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsBoldDuotone.ttf"; path = "../assets/fonts/SolarIconsBoldDuotone.ttf"; sourceTree = "<group>"; };
+		C68317E46908A9FD779B45AC /* SolarIconsBroken.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsBroken.ttf"; path = "../assets/fonts/SolarIconsBroken.ttf"; sourceTree = "<group>"; };
+		8199E7F855967073AE74F5F8 /* SolarIconsLineDuotone.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsLineDuotone.ttf"; path = "../assets/fonts/SolarIconsLineDuotone.ttf"; sourceTree = "<group>"; };
+		E475188780CBC542772DE2EB /* SolarIconsLinear.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsLinear.ttf"; path = "../assets/fonts/SolarIconsLinear.ttf"; sourceTree = "<group>"; };
+		626BBA792584BB87B74FD10A /* SolarIconsOutline.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "SolarIconsOutline.ttf"; path = "../assets/fonts/SolarIconsOutline.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,6 +72,19 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				266E489419C554CDF91C9572 /* MedeoMono-Regular.ttf */,
+				51902B205FFD64627AD36667 /* MedeoMono-SemiBold.ttf */,
+				CCAF0FEF9A58562B388820D4 /* MedeoPixel-Regular.ttf */,
+				8082AD19CA77DFEF1742C02B /* MedeoSans-Bold.ttf */,
+				697100C607BEC021E37DAB03 /* MedeoSans-Medium.ttf */,
+				593CF09A2D2001F5234F44BD /* MedeoSans-Regular.ttf */,
+				B9F01B707359D937F40AB065 /* MedeoSans-SemiBold.ttf */,
+				8F85914D239B54728965F075 /* SolarIconsBold.ttf */,
+				0BC2E20B69C2CB053EFD5182 /* SolarIconsBoldDuotone.ttf */,
+				C68317E46908A9FD779B45AC /* SolarIconsBroken.ttf */,
+				8199E7F855967073AE74F5F8 /* SolarIconsLineDuotone.ttf */,
+				E475188780CBC542772DE2EB /* SolarIconsLinear.ttf */,
+				626BBA792584BB87B74FD10A /* SolarIconsOutline.ttf */,
 			);
 			name = FlowIos;
 			sourceTree = "<group>";
@@ -159,6 +198,19 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				718C534B9057070829B04E1F /* MedeoMono-Regular.ttf in Resources */,
+				E9E6D49D8E6E59811213B2C4 /* MedeoMono-SemiBold.ttf in Resources */,
+				7101D170AB0E9C0E815B807C /* MedeoPixel-Regular.ttf in Resources */,
+				3A8E0C795ED81C69B9D63B23 /* MedeoSans-Bold.ttf in Resources */,
+				83CCE937D1FAD71F0C86F48F /* MedeoSans-Medium.ttf in Resources */,
+				3D739AE16C1DF6BD38608F0F /* MedeoSans-Regular.ttf in Resources */,
+				6918F20C9424716D13D32725 /* MedeoSans-SemiBold.ttf in Resources */,
+				1174D2433F640655076B1723 /* SolarIconsBold.ttf in Resources */,
+				46CC882AB44048E43638B814 /* SolarIconsBoldDuotone.ttf in Resources */,
+				EF67951D836AA67C4FBA096F /* SolarIconsBroken.ttf in Resources */,
+				C0913094D51E708956927E99 /* SolarIconsLineDuotone.ttf in Resources */,
+				0FB9804F7BBADFBD7459C933 /* SolarIconsLinear.ttf in Resources */,
+				6E95E66935C094729752B774 /* SolarIconsOutline.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

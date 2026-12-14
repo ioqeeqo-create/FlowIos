@@ -1,3 +1,4 @@
+import { useRoute } from '@react-navigation/native';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -18,12 +19,13 @@ import {
   gatewaySearch,
   type MusicTokens,
 } from '../api/flowGateway';
+import { SolarHeartIcon, SolarPlayIcon } from '../components/DotifyIcons';
+import { useDotifyUI } from '../constants/dotifyTheme';
 import { fontFamilyForId } from '../constants/fontChoices';
 import { useFlowSettings } from '../context/FlowSettingsContext';
 import { usePlayback } from '../context/PlaybackContext';
 import type { FlowTrack, SearchSource } from '../types/flowTrack';
 
-/** Верстка без API: включи `true`, чтобы не дёргать шлюз при частых перезапусках. */
 const USE_MOCK_SEARCH = false;
 
 const MOCK_TRACKS: FlowTrack[] = [
@@ -49,8 +51,10 @@ const SOURCES: { id: SearchSource; label: string }[] = [
 
 export function SearchScreen() {
   const insets = useSafeAreaInsets();
+  const route = useRoute<any>();
   const s = useFlowSettings();
   const { playTrack } = usePlayback();
+  const { palette, fontScale, isLiked, toggleLike, setPlayerOpen } = useDotifyUI();
   const titleFont = fontFamilyForId(s.fontId);
 
   const [q, setQ] = useState('');
@@ -64,12 +68,22 @@ export function SearchScreen() {
     if (s.hydrated) setSource(s.searchSource);
   }, [s.hydrated, s.searchSource]);
 
-  const tokens: MusicTokens = {
-    spotifyToken: s.spotifyToken,
-    yandexToken: s.yandexToken,
-    vkToken: s.vkToken,
-    soundcloudClientId: s.soundcloudClientId,
-  };
+  useEffect(() => {
+    const initial = route.params?.initialQuery;
+    if (typeof initial === 'string' && initial.trim()) {
+      setQ(initial.trim());
+    }
+  }, [route.params?.initialQuery]);
+
+  const tokens: MusicTokens = useMemo(
+    () => ({
+      spotifyToken: s.spotifyToken,
+      yandexToken: s.yandexToken,
+      vkToken: s.vkToken,
+      soundcloudClientId: s.soundcloudClientId,
+    }),
+    [s.spotifyToken, s.yandexToken, s.vkToken, s.soundcloudClientId],
+  );
 
   const gateReason = useMemo(() => {
     if (!s.gatewayBase.trim() || !s.gatewaySecret.trim()) {
@@ -167,6 +181,7 @@ export function SearchScreen() {
           return;
         }
         playTrack(track, r.url);
+        setPlayerOpen(true);
         setMsg(`Играет: ${track.title}`);
       } catch (e: unknown) {
         setMsg(e instanceof Error ? e.message : String(e));
@@ -176,6 +191,7 @@ export function SearchScreen() {
     },
     [
       playTrack,
+      setPlayerOpen,
       s.gatewayBase,
       s.gatewaySecret,
       s.vkValidated,
@@ -184,104 +200,141 @@ export function SearchScreen() {
     ],
   );
 
-  const listHeader = (
-    <View style={{ paddingTop: insets.top + 10 }}>
-      <Text style={[styles.h1, titleFont ? { fontFamily: titleFont } : null]}>
+  return (
+    <View style={[styles.root, { backgroundColor: palette.bg, paddingTop: insets.top + 10 }]}>
+      <Text
+        style={[
+          styles.title,
+          { color: palette.text, fontSize: Math.round(28 * fontScale) },
+          titleFont ? { fontFamily: titleFont } : null,
+        ]}>
         Поиск
       </Text>
-      <Text style={styles.sub}>
-        Шлюз на Node (как десктоп). Режим «Авто» = Spotify → SoundCloud → Audius. Яндекс / VK / YouTube
-        — отдельные вкладки источника.
-      </Text>
 
-      <View style={styles.searchShell}>
-        <TextInput
-          style={styles.input}
-          placeholder="Трек или исполнитель"
-          placeholderTextColor="rgba(255,255,255,0.38)"
-          value={q}
-          onChangeText={setQ}
-          onSubmitEditing={onSearch}
-          returnKeyType="search"
-          autoCorrect={false}
-          clearButtonMode={Platform.OS === 'ios' ? 'while-editing' : 'never'}
-          keyboardAppearance="dark"
-        />
-        <Pressable
-          style={[styles.goBtn, gateReason && styles.goBtnDisabled]}
-          onPress={onSearch}
-          disabled={loading || Boolean(gateReason)}>
-          {loading ? (
-            <ActivityIndicator color="#0a0a12" />
-          ) : (
-            <Text style={styles.goTxt}>Найти</Text>
-          )}
-        </Pressable>
-      </View>
-
-      {gateReason ? <Text style={styles.gate}>{gateReason}</Text> : null}
-
-      <Text style={styles.srcLabel}>Источник</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.chips}
-        keyboardShouldPersistTaps="handled">
+        style={styles.sourcesScroll}
+        contentContainerStyle={styles.sourcesRow}>
         {SOURCES.map(item => {
-          const on = item.id === source;
+          const active = source === item.id;
           return (
             <Pressable
               key={item.id}
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: active ? palette.accent : palette.surface,
+                  borderColor: active ? palette.accent : palette.border,
+                },
+              ]}
               onPress={() => {
                 setSource(item.id);
                 s.setSearchSource(item.id);
-              }}
-              style={[styles.chip, on && styles.chipOn]}>
-              <Text style={[styles.chipTxt, on && styles.chipTxtOn]}>{item.label}</Text>
+              }}>
+              <Text
+                style={[
+                  styles.chipTxt,
+                  { color: active ? '#0a0a12' : palette.textMuted },
+                ]}>
+                {item.label}
+              </Text>
             </Pressable>
           );
         })}
       </ScrollView>
 
-      {msg ? <Text style={styles.msg}>{msg}</Text> : null}
-    </View>
-  );
+      <View style={styles.searchBar}>
+        <TextInput
+          style={[
+            styles.input,
+            {
+              backgroundColor: palette.surface,
+              borderColor: palette.border,
+              color: palette.text,
+            },
+          ]}
+          placeholder="Трек, артист или ссылка…"
+          placeholderTextColor={palette.textMuted}
+          value={q}
+          onChangeText={setQ}
+          onSubmitEditing={onSearch}
+          returnKeyType="search"
+          keyboardAppearance={palette.isLight ? 'light' : 'dark'}
+        />
+        <Pressable
+          style={[styles.goBtn, { backgroundColor: palette.accent }]}
+          onPress={onSearch}
+          disabled={loading}>
+          {loading ? (
+            <ActivityIndicator color="#0a0a12" />
+          ) : (
+            <Text style={styles.goBtnTxt}>Найти</Text>
+          )}
+        </Pressable>
+      </View>
 
-  return (
-    <View style={styles.root}>
+      {gateReason ? (
+        <View style={[styles.banner, { backgroundColor: palette.accentSoft }]}>
+          <Text style={[styles.bannerTxt, { color: palette.text }]}>{gateReason}</Text>
+        </View>
+      ) : null}
+      {msg && !gateReason ? (
+        <Text style={[styles.msg, { color: palette.textMuted }]}>{msg}</Text>
+      ) : null}
+
       <FlatList
         data={tracks}
-        keyExtractor={(t, i) => `${t.source}-${t.id}-${i}`}
-        ListHeaderComponent={listHeader}
-        automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
-        keyboardDismissMode="interactive"
+        keyExtractor={item => `${item.source}:${item.id}`}
+        contentContainerStyle={{ paddingBottom: 155, paddingTop: 4 }}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingBottom: 28, flexGrow: 1 }}
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         renderItem={({ item }) => {
           const key = `${item.source}:${item.id}`;
           const busy = resolvingId === key;
+          const liked = isLiked(item);
           return (
             <Pressable
-              style={styles.trackRow}
-              onPress={() => onPlay(item)}
-              disabled={Boolean(busy)}>
+              style={[
+                styles.trackRow,
+                { backgroundColor: palette.surface, borderColor: palette.border },
+              ]}
+              onPress={() => void onPlay(item)}
+              disabled={busy}>
               {item.cover ? (
                 <Image source={{ uri: item.cover }} style={styles.cover} />
               ) : (
-                <View style={[styles.cover, styles.coverPh]}>
-                  <Text style={styles.coverPhTxt}>♪</Text>
+                <View style={[styles.cover, { backgroundColor: palette.surfaceAlt }]}>
+                  <SolarPlayIcon color={palette.accent} size={16} />
                 </View>
               )}
-              <View style={{ flex: 1 }}>
-                <Text style={styles.tTitle} numberOfLines={2}>
+              <View style={styles.trackMeta}>
+                <Text
+                  style={[
+                    styles.trackTitle,
+                    { color: palette.text, fontSize: Math.round(14 * fontScale) },
+                  ]}
+                  numberOfLines={1}>
                   {item.title}
                 </Text>
-                <Text style={styles.tArt} numberOfLines={1}>
-                  {item.artist}
+                <Text style={[styles.trackArt, { color: palette.textMuted }]} numberOfLines={1}>
+                  {item.artist} · {item.source}
                 </Text>
-                <Text style={styles.tSrc}>{item.source}</Text>
               </View>
-              {busy ? <ActivityIndicator color="#c084fc" /> : null}
+              <Pressable onPress={() => toggleLike(item)} hitSlop={8}>
+                <SolarHeartIcon
+                  color={liked ? palette.accent : palette.textMuted}
+                  size={19}
+                  filled={liked}
+                />
+              </Pressable>
+              {busy ? (
+                <ActivityIndicator color={palette.accent} size="small" />
+              ) : (
+                <View style={[styles.playPill, { backgroundColor: palette.accentSoft }]}>
+                  <SolarPlayIcon color={palette.accent} size={14} />
+                </View>
+              )}
             </Pressable>
           );
         }}
@@ -291,112 +344,65 @@ export function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#07070d' },
-  h1: {
-    fontSize: 34,
-    fontWeight: '700',
-    letterSpacing: Platform.OS === 'ios' ? -0.8 : 0,
-    color: '#faf5ff',
-    paddingHorizontal: 16,
+  root: { flex: 1, paddingHorizontal: 18 },
+  title: { fontWeight: '800', marginBottom: 12 },
+  sourcesScroll: { maxHeight: 42, marginBottom: 10 },
+  sourcesRow: { gap: 8, alignItems: 'center' },
+  chip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
   },
-  sub: {
-    marginTop: 6,
-    fontSize: 13,
-    lineHeight: 18,
-    color: 'rgba(255,255,255,0.45)',
-    marginBottom: 14,
-    paddingHorizontal: 16,
-  },
-  searchShell: {
-    flexDirection: 'row',
-    gap: 10,
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    marginBottom: 4,
-  },
+  chipTxt: { fontSize: 12.5, fontWeight: '700' },
+  searchBar: { flexDirection: 'row', gap: 8, marginBottom: 10 },
   input: {
     flex: 1,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 22,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.12)',
-    paddingHorizontal: 16,
-    paddingVertical: Platform.OS === 'ios' ? 14 : 12,
-    color: '#fff',
-    fontSize: 17,
+    borderRadius: 16,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 14,
   },
   goBtn: {
-    backgroundColor: '#c084fc',
-    borderRadius: 20,
+    borderRadius: 16,
     paddingHorizontal: 18,
-    paddingVertical: 14,
-    minWidth: 92,
-    alignItems: 'center',
     justifyContent: 'center',
-  },
-  goBtnDisabled: { opacity: 0.45 },
-  goTxt: { fontWeight: '800', color: '#0a0a12' },
-  gate: {
-    marginTop: 10,
-    fontSize: 13,
-    color: '#fcd34d',
-    lineHeight: 18,
-    paddingHorizontal: 16,
-  },
-  srcLabel: {
-    marginTop: 14,
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#a78bfa',
-    marginBottom: 6,
-    paddingHorizontal: 16,
-  },
-  chips: {
-    gap: 8,
-    paddingBottom: 8,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
     alignItems: 'center',
   },
-  chip: {
+  goBtnTxt: { color: '#0a0a12', fontSize: 14, fontWeight: '800' },
+  banner: {
+    borderRadius: 14,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 20,
-    marginRight: 8,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.1)',
+    paddingVertical: 10,
+    marginBottom: 10,
   },
-  chipOn: {
-    borderColor: '#c084fc',
-    backgroundColor: 'rgba(168,85,247,0.2)',
-  },
-  chipTxt: { color: '#d1d5db', fontSize: 13, fontWeight: '600' },
-  chipTxtOn: { color: '#f5e9ff' },
-  msg: {
-    marginVertical: 8,
-    fontSize: 13,
-    color: '#e5e7eb',
-    paddingHorizontal: 16,
-  },
+  bannerTxt: { fontSize: 12.5, fontWeight: '600' },
+  msg: { fontSize: 12, marginBottom: 8 },
   trackRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(255,255,255,0.08)',
+    gap: 10,
+    padding: 10,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 8,
   },
   cover: {
-    width: 52,
-    height: 52,
-    borderRadius: 10,
-    backgroundColor: '#151520',
+    width: 46,
+    height: 46,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  coverPh: { alignItems: 'center', justifyContent: 'center' },
-  coverPhTxt: { color: '#a78bfa', fontSize: 20 },
-  tTitle: { color: '#f9fafb', fontSize: 15, fontWeight: '700' },
-  tArt: { color: '#9ca3af', fontSize: 13, marginTop: 2 },
-  tSrc: { color: '#6b7280', fontSize: 11, marginTop: 4, textTransform: 'uppercase' },
+  trackMeta: { flex: 1 },
+  trackTitle: { fontWeight: '700' },
+  trackArt: { fontSize: 12, marginTop: 2 },
+  playPill: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
